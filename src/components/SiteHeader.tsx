@@ -9,9 +9,10 @@ interface SiteHeaderProps {
 
 const NAV_LINKS = [
   { label: "Services", hash: "#services" },
-  { label: "Instant Estimate", hash: "#estimate" },
-  { label: "Fleet & Rates", hash: "#fleet" },
-  { label: "Service Areas", hash: "#areas" },
+  { label: "Portfolio", hash: "#portfolio" },
+  { label: "Estimate", hash: "#estimate" },
+  { label: "Rates", hash: "#fleet" },
+  { label: "Areas", hash: "#areas" },
 ];
 
 export function SiteHeader({ currentRoute, onNavigate }: SiteHeaderProps) {
