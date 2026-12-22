@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Nord Polar Night */
+  --color-nord-0: #2E3440;
+  --color-nord-1: #3B4252;
+  --color-nord-2: #434C5E;
+  --color-nord-3: #4C566A;
+
+  /* Nord Snow Storm */
+  --color-nord-4: #D8DEE9;
+  --color-nord-5: #E5E9F0;
+  --color-nord-6: #ECEFF4;
+
+  /* Nord Frost */
+  --color-nord-7: #8FBCBB;
+  --color-nord-8: #88C0D0;
+  --color-nord-9: #81A1C1;
+  --color-nord-10: #5E81AC;
+
+  /* Nord Aurora */
+  --color-nord-green: #A3BE8C;
+  --color-nord-green-dark: #435935;
+  --color-nord-terracotta: #D08770;
+  --color-nord-terracotta-dark: #B8684F;
+  --color-nord-amber: #EBCB8B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply font-sans bg-nord-5 text-nord-0 antialiased selection:bg-nord-8/30 selection:text-nord-0;
+    min-block-size: 100dvh;
+  }
+
+  input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-nord-8);
+    outline-offset: 2px;
+  }
+}
+
+/* Fluid editorial typography keeping max <= 2.5x min for WCAG 1.4.4 resize compliance */
+.display-hero {
+  font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.display-section {
+  font-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+/* Subtle machined paper grain texture for surface depth without visual noise */
+.surface-grain {
+  background-image: radial-gradient(rgba(46, 52, 64, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Mobile Navigation Drawer (<dialog>) following Modern Web Guidance */
+.ktt-drawer {
+  --drawer-width: min(21rem, 84dvw, calc(100dvw - 24px));
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.ktt-drawer::backdrop {
+  background: rgba(46, 52, 64, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.ktt-drawer-panel {
+  inline-size: var(--drawer-width);
+  block-size: 100svh;
+  margin-inline-start: auto;
+  background: var(--color-nord-0);
+  color: var(--color-nord-6);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -24px 0 48px rgba(46, 52, 64, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ktt-drawer[open] .ktt-drawer-panel {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out;
+  }
+
+  @starting-style {
+    .ktt-drawer[open] .ktt-drawer-panel {
+      transform: translateX(100%);
+      opacity: 0.6;
+    }
+  }
+}
+
+/* Custom range slider styled in Nord Frost */
+input[type="range"].ktt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].ktt-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-nord-4);
+}
+
+input[type="range"].ktt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-nord-0);
+  border: 3px solid var(--color-nord-8);
+  margin-top: -8px;
+  box-shadow: 0 2px 8px rgba(46, 52, 64, 0.28);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].ktt-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].ktt-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-nord-4);
+}
+
+input[type="range"].ktt-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-nord-0);
+  border: 3px solid var(--color-nord-8);
+  box-shadow: 0 2px 8px rgba(46, 52, 64, 0.28);
+}
