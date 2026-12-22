@@ -5,7 +5,8 @@ export const BUSINESS_INFO = {
   phoneHref: "tel:0401888869",
   smsHref: "sms:0401888869",
   location: "Brisbane & South East Queensland",
-  locationFull: "Brisbane, Queensland, Australia",
+  locationFull: "553 Fig Tree Pocket Rd, Fig Tree Pocket QLD 4069",
+  googleMapsUrl: "https://maps.app.goo.gl/a6AZasqbLVLcBF8y8?g_st=ic",
   fleetUnit: "Hino 500 FD 1124 · Unit M144",
   standardHours: "8:00 AM – 5:00 PM Mon–Fri",
 } as const;

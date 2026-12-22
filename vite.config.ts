@@ -14,6 +14,9 @@ export default defineConfig(() => {
     },
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
+      proxy: {
+        '/api': 'http://127.0.0.1:3001',
+      },
     },
   };
 });

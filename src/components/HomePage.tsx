@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Calculator,
   Check,
+  ExternalLink,
   MapPin,
   MessageSquare,
   Phone,
@@ -10,7 +11,10 @@ import {
   Truck,
 } from "lucide-react";
 import { BUSINESS_INFO, FREE_DEADHEAD_KM, INITIAL_RATES } from "../lib/pricing";
+import { usePlacePhotos } from "../lib/usePlacePhotos";
 import { CustomerEstimator } from "./CustomerEstimator";
+import { PlacePhotoFrame } from "./PlacePhotoFrame";
+import { PortfolioCarousel } from "./PortfolioCarousel";
 import { SiteHeader } from "./SiteHeader";
 
 interface HomePageProps {
@@ -89,7 +93,14 @@ const SERVICE_REGIONS = [
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const baseUrl = import.meta.env.BASE_URL;
+  const {
+    photos,
+    heroPhoto,
+    servicePhotos,
+    googleMapsUri,
+    loading,
+    error,
+  } = usePlacePhotos();
 
   return (
     <div id="top" className="min-h-dvh flex flex-col bg-nord-5 text-nord-0">
@@ -148,25 +159,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
               </div>
 
-              {/* Right Hero Photograph */}
+              {/* Right Hero Live Google Maps Photograph */}
               <div className="rounded-2xl overflow-hidden border border-nord-2 bg-nord-1 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.45)]">
-                <div className="aspect-[16/9] w-full overflow-hidden bg-nord-1">
-                  <img
-                    src={`${baseUrl}images/hero-tilt-tray.jpg`}
-                    alt="King Tilt and Tow Hino 500 hydraulic tilt-tray carefully loading a silver European sedan in Brisbane"
-                    width={1344}
-                    height={768}
-                    fetchPriority="high"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <PlacePhotoFrame
+                  photo={heroPhoto}
+                  alt="King Tilt and Tow Hino 500 tilt-tray transport photo from Google Maps"
+                  maxWidthPx={1400}
+                  aspectClass="aspect-[16/9]"
+                  priority
+                  loading={loading}
+                  googleMapsUri={googleMapsUri}
+                />
                 <div className="px-5 py-3.5 bg-nord-1 border-t border-nord-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-nord-4">
                   <span className="text-nord-6 font-semibold">
                     {BUSINESS_INFO.fleetUnit}
                   </span>
-                  <span className="text-nord-8">
-                    Low-Angle Slide-Back · Winch &amp; AWD Dollies
-                  </span>
+                  <a
+                    href="#portfolio"
+                    className="text-nord-8 hover:text-nord-6 transition-colors"
+                  >
+                    View Live Portfolio ({photos.length || "Google Maps"}) →
+                  </a>
                 </div>
               </div>
             </div>
@@ -283,30 +296,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </div>
 
-                <div className="aspect-[4/3] lg:aspect-auto bg-nord-0 overflow-hidden">
-                  <img
-                    src={`${baseUrl}images/hero-tilt-tray.jpg`}
-                    alt="Low-angle tilt-tray loading a silver prestige European sedan"
-                    width={1344}
-                    height={768}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <PlacePhotoFrame
+                  photo={servicePhotos[0]}
+                  alt="King Tilt and Tow lowered and prestige vehicle tilt-tray transport"
+                  maxWidthPx={1200}
+                  aspectClass="aspect-[4/3] lg:aspect-auto lg:h-full"
+                  loading={loading}
+                  googleMapsUri={googleMapsUri}
+                />
               </article>
 
               {/* Service 2: Machinery, Forklifts & Trade Equipment */}
               <article className="bg-white rounded-2xl border border-nord-4 overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr]">
-                <div className="aspect-[4/3] lg:aspect-auto bg-nord-1 overflow-hidden order-2 lg:order-1">
-                  <img
-                    src={`${baseUrl}images/machinery-haulage.jpg`}
-                    alt="Forklift and scissor lift securely restrained on a heavy-duty tilt-tray deck at a Queensland warehouse"
-                    width={1200}
-                    height={900}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <PlacePhotoFrame
+                  photo={servicePhotos[1]}
+                  alt="King Tilt and Tow machinery and equipment tilt-tray haulage"
+                  maxWidthPx={1200}
+                  aspectClass="aspect-[4/3] lg:aspect-auto lg:h-full"
+                  loading={loading}
+                  googleMapsUri={googleMapsUri}
+                  className="order-2 lg:order-1"
+                />
 
                 <div className="p-6 sm:p-10 flex flex-col justify-between gap-6 order-1 lg:order-2">
                   <div className="space-y-4">
@@ -416,20 +426,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </div>
 
-                <div className="aspect-[4/3] lg:aspect-auto bg-nord-1 overflow-hidden">
-                  <img
-                    src={`${baseUrl}images/long-distance-transport.jpg`}
-                    alt="King Tilt and Tow Hino 500 tilt-tray transporting a metallic coupe along a South East Queensland highway"
-                    width={1200}
-                    height={900}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <PlacePhotoFrame
+                  photo={servicePhotos[2]}
+                  alt="King Tilt and Tow long-distance vehicle transport across South East Queensland"
+                  maxWidthPx={1200}
+                  aspectClass="aspect-[4/3] lg:aspect-auto lg:h-full"
+                  loading={loading}
+                  googleMapsUri={googleMapsUri}
+                />
               </article>
             </div>
           </div>
         </section>
+
+        {/* WORK HIGHLIGHTS / PORTFOLIO CAROUSEL (LIVE FROM GOOGLE MAPS) */}
+        <PortfolioCarousel
+          photos={photos}
+          loading={loading}
+          error={error}
+          googleMapsUri={googleMapsUri}
+        />
 
         {/* INSTANT ESTIMATE SECTION */}
         <section id="estimate" className="py-16 sm:py-22 bg-nord-6 border-y border-nord-4">
@@ -660,14 +676,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <a href="#services" className="hover:text-nord-6 transition-colors">
               Services
             </a>
+            <a href="#portfolio" className="hover:text-nord-6 transition-colors">
+              Portfolio
+            </a>
             <a href="#estimate" className="hover:text-nord-6 transition-colors">
-              Instant Estimate
+              Estimate
             </a>
             <a href="#fleet" className="hover:text-nord-6 transition-colors">
-              Fleet &amp; Rates
+              Rates
             </a>
-            <a href="#areas" className="hover:text-nord-6 transition-colors">
-              Service Areas
+            <a
+              href={googleMapsUri}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-nord-6 transition-colors"
+            >
+              <span>Google Maps</span>
+              <ExternalLink size={11} aria-hidden="true" />
             </a>
             <a
               href={`${import.meta.env.BASE_URL}calculator`}
@@ -679,7 +704,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               className="inline-flex items-center gap-1.5 text-nord-8 hover:text-nord-6 transition-colors"
             >
               <Calculator size={13} aria-hidden="true" />
-              <span>Operator Quoting Calculator</span>
+              <span>Operator Calculator</span>
             </a>
           </div>
         </div>
